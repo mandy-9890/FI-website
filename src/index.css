@@ -17,7 +17,10 @@
   --radius-sm: 10px;
   --maxw: 1200px;
   --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
-  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font: "Wix Madefor Text", "Inter", "Segoe UI", system-ui, -apple-system,
+    sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
 }
 
 * {
@@ -26,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -36,6 +40,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 a {
@@ -56,6 +61,7 @@ h4 {
   margin: 0 0 0.5em;
   font-weight: 700;
   letter-spacing: -0.03em;
+  font-family: var(--font-mono);
 }
 
 p {
@@ -109,6 +115,7 @@ p {
 /* ---------- Typography ---------- */
 .eyebrow {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.24em;
@@ -153,6 +160,7 @@ p {
   gap: 8px;
   padding: 15px 30px;
   border-radius: 4px;
+  font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.94rem;
   cursor: pointer;
@@ -231,6 +239,7 @@ p {
 }
 
 .card-stat {
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -307,7 +316,8 @@ p {
 .nav-links a {
   padding: 9px 16px;
   border-radius: 6px;
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-muted);
   transition: color 0.2s ease, background 0.2s ease;
@@ -469,7 +479,8 @@ p {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
   white-space: nowrap;
 }
 
@@ -549,6 +560,7 @@ p {
 }
 
 .number-num {
+  font-family: var(--font-mono);
   font-size: clamp(2.4rem, 5vw, 3.6rem);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -560,7 +572,9 @@ p {
 }
 
 .number-label {
-  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
   margin-top: 12px;
 }
@@ -677,6 +691,7 @@ p {
 
 .tag {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1067,6 +1082,7 @@ p {
 }
 
 .mkt-sym {
+  font-family: var(--font-mono);
   font-weight: 800;
   font-size: 0.95rem;
   color: var(--accent);
@@ -1084,6 +1100,7 @@ p {
 }
 
 .mkt-gf {
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   color: var(--accent);
@@ -1101,6 +1118,7 @@ p {
 }
 
 .mkt-delay {
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
@@ -1109,6 +1127,7 @@ p {
 }
 
 .mkt-venue {
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1123,6 +1142,7 @@ p {
 }
 
 .mkt-price {
+  font-family: var(--font-mono);
   font-size: 1.02rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -1131,6 +1151,7 @@ p {
 }
 
 .mkt-chg {
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1186,12 +1207,34 @@ p {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding: 0 20px;
+  }
+
   .section {
     padding: 72px 0;
   }
 
   .hero {
     padding: 104px 0 72px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+    letter-spacing: -0.03em;
+  }
+
+  .hero .lead {
+    font-size: 1.05rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
   }
 
   .page-hero {
@@ -1265,5 +1308,97 @@ p {
 
   .info-row {
     flex-direction: row;
+  }
+
+  .mkt-row {
+    flex-wrap: wrap;
+  }
+
+  .mkt-nums {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mkt-price,
+  .mkt-chg {
+    min-width: 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .hero {
+    padding: 92px 0 56px;
+  }
+
+  .page-hero {
+    padding: 88px 0 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 10vw, 2.4rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 8vw, 2.1rem);
+  }
+
+  .numbers {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .number-num {
+    font-size: clamp(2.2rem, 12vw, 2.8rem);
+  }
+
+  .btn {
+    padding: 13px 22px;
+    font-size: 0.9rem;
+  }
+
+  .venue {
+    padding: 12px 18px;
+    font-size: 0.82rem;
+  }
+
+  .venues {
+    gap: 10px;
+  }
+
+  .cta-band {
+    padding: 44px 20px;
+  }
+
+  .mkt-row {
+    padding: 14px;
+  }
+
+  .mkt-sym {
+    min-width: 0;
+  }
+
+  .mkt-name {
+    font-size: 0.9rem;
+  }
+
+  .mkt-nums {
+    justify-content: flex-start;
+    gap: 16px;
   }
 }
