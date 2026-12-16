@@ -25,6 +25,7 @@ function invoiceNoFromDueDate(dueDate, current = "") {
   return `INV-${year}-${suffix}`;
 }
 
+const currentYear = new Date().getFullYear();
 const now = new Date();
 const monthStart = toDateInputValue(new Date(now.getFullYear(), now.getMonth(), 1));
 const monthEnd = toDateInputValue(new Date(now.getFullYear(), now.getMonth() + 1, 0));
@@ -777,6 +778,13 @@ export default function Invoicing() {
           </Reveal>
         </div>
       </section>
+
+      <footer className="inv-page-footer">
+        <div className="container inv-page-footer-inner">
+          <p>© {currentYear} Futurex Insights LLC. All rights reserved.</p>
+          <p>Founder &amp; CEO — Mandar Nirantar | Futurex Insights</p>
+        </div>
+      </footer>
     </>
   );
 }

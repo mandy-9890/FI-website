@@ -1434,6 +1434,32 @@ p {
   color: var(--text-muted);
 }
 
+.inv-page-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 28px 0 36px;
+}
+
+.inv-page-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.inv-page-footer-inner p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .inv-page-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .invoice-hero {
   padding-bottom: 56px;
 }
@@ -2144,6 +2170,7 @@ input.inv-th-curr.inv-input { width: 42px; padding: 0; margin: 0; text-align: ce
   .navbar,
   .footer,
   .inv-standalone-bar,
+  .inv-page-footer,
   .invoice-hero,
   .invoice-toolbar,
   .inv-no-print,
