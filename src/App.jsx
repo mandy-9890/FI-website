@@ -8,6 +8,7 @@ import Blog from "./pages/Blog.jsx";
 import Team from "./pages/Team.jsx";
 import Contact from "./pages/Contact.jsx";
 import Markets from "./pages/Markets.jsx";
+import Invoicing from "./pages/Invoicing.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/invoicing" element={<Invoicing />} />
           <Route path="/insights" element={<Blog />} />
           <Route path="/markets" element={<Markets />} />
           <Route path="/team" element={<Team />} />

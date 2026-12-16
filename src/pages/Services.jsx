@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal.jsx";
 import CTABand from "../components/CTABand.jsx";
 import { services } from "../data/site.js";
@@ -34,6 +35,22 @@ export default function Services() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={120}>
+            <div className="card service-tool-card">
+              <div>
+                <span className="eyebrow" style={{ marginBottom: 10 }}>Client Tool</span>
+                <h3 style={{ marginBottom: 8 }}>Invoicing</h3>
+                <p style={{ margin: 0 }}>
+                  Generate a professional tax invoice with editable fields and calendar date pickers.
+                  Matches the Futurex invoice layout and is ready to print or save as PDF.
+                </p>
+              </div>
+              <Link to="/services/invoicing" className="btn btn-primary btn-sm">
+                Open Invoicing
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
