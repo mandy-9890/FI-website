@@ -11,7 +11,21 @@ import Markets from "./pages/Markets.jsx";
 import Invoicing from "./pages/Invoicing.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
+// Set VITE_INVOICE_ONLY=true at build time for a dedicated invoice-only deployment.
+const invoiceOnly = import.meta.env.VITE_INVOICE_ONLY === "true";
+
 export default function App() {
+  if (invoiceOnly) {
+    return (
+      <>
+        <ScrollToTop />
+        <Routes>
+          <Route path="*" element={<Invoicing />} />
+        </Routes>
+      </>
+    );
+  }
+
   return (
     <>
       <ScrollToTop />
