@@ -329,9 +329,20 @@ export default function Invoicing() {
 
   return (
     <>
+      <header className="inv-standalone-bar">
+        <div className="container inv-standalone-inner">
+          <img
+            src="/futurex-logo.png"
+            alt="Futurex Insights LLC"
+            className="inv-standalone-logo"
+          />
+          <span className="inv-standalone-title">Invoice Generator</span>
+        </div>
+      </header>
+
       <section className="page-hero invoice-hero">
         <div className="container">
-          <span className="eyebrow">Services / Invoicing</span>
+          <span className="eyebrow">Futurex Insights LLC</span>
           <h1>
             Invoice <span className="gradient-text">Generator</span>
           </h1>

@@ -16,11 +16,12 @@ export default function App() {
     <>
       <ScrollToTop />
       <Routes>
+        {/* Standalone tool: rendered outside Layout so the public share link has no site nav/footer. */}
+        <Route path="/services/invoicing" element={<Invoicing />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/services/invoicing" element={<Invoicing />} />
           <Route path="/insights" element={<Blog />} />
           <Route path="/markets" element={<Markets />} />
           <Route path="/team" element={<Team />} />

@@ -1404,6 +1404,36 @@ p {
 }
 
 /* ---------- Invoice tool ---------- */
+.inv-standalone-bar {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.inv-standalone-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.inv-standalone-logo {
+  height: 38px;
+  max-width: 220px;
+  width: auto;
+  object-fit: contain;
+}
+
+.inv-standalone-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .invoice-hero {
   padding-bottom: 56px;
 }
@@ -2113,6 +2143,7 @@ input.inv-th-curr.inv-input { width: 42px; padding: 0; margin: 0; text-align: ce
   }
   .navbar,
   .footer,
+  .inv-standalone-bar,
   .invoice-hero,
   .invoice-toolbar,
   .inv-no-print,
